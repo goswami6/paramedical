@@ -1,0 +1,93 @@
+/* =====================================
+   1. IMPORTS
+===================================== */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap");
+@import "tailwindcss";
+
+/* =====================================
+   2. THEME VARIABLES
+===================================== */
+@theme {
+  --color-brand-red: #c41e20;
+  --color-brand-gold: #ffd700;
+  --color-brand-dark: #1a1a1a;
+  --color-brand-light: #f8f9fa;
+  --color-brand-muted: #6b7280;
+
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+}
+
+/* =====================================
+   3. BASE STYLES
+===================================== */
+@layer base {
+  /* Smooth scrolling for anchor links */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-brand-light text-brand-dark leading-relaxed antialiased;
+  }
+
+  /* Improved Typography Scale */
+  h1 { @apply font-heading text-3xl md:text-5xl font-extrabold uppercase tracking-tight text-brand-dark mb-4; }
+  h2 { @apply font-heading text-2xl md:text-3xl font-bold uppercase tracking-tight text-brand-dark mb-3; }
+  h3 { @apply font-heading text-xl md:text-2xl font-bold text-brand-red; }
+  h4 { @apply font-heading text-lg font-bold text-brand-dark; }
+
+  /* Paragraphs & Text */
+  p { @apply text-[15px] md:text-[16px] text-gray-700 mb-4; }
+  
+  /* Modern Links */
+  a {
+    @apply font-semibold text-brand-red transition-all duration-300 no-underline cursor-pointer;
+  }
+
+  a:hover {
+    @apply text-brand-dark;
+  }
+
+  /* Form Elements - Enhanced for Portals */
+  input, textarea, select {
+    @apply w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 transition-all
+           focus:ring-2 focus:ring-brand-gold focus:border-brand-red outline-none shadow-sm;
+  }
+
+  /* Accessibility Focus Ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-gold ring-offset-2;
+  }
+
+  /* Lists */
+  ul { @apply list-none; }
+}
+
+/* =====================================
+   4. UTILITY CLASSES
+===================================== */
+@layer utilities {
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .container-xl {
+    @apply max-w-7xl mx-auto px-6 md:px-8;
+  }
+
+  /* Classy Underline for Section Titles */
+  .heading-underline {
+    @apply relative pb-4;
+  }
+
+  .heading-underline::after {
+    content: "";
+    @apply absolute left-0 bottom-0 w-20 h-1 rounded-full bg-brand-red;
+  }
+  
+  /* Institutional shadow for cards/sections */
+  .govt-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  }
+}
